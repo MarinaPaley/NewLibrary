@@ -13,3 +13,4 @@ Meziantou
 ASPNETCORE
 buildtransitive
 contentfiles
+CRTP

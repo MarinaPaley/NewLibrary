@@ -2,6 +2,8 @@
 // Copyright (c) Филипченко Марина Алексеевна 2026. Library.
 // </copyright>
 
+#pragma warning disable MA0206 // Remove unnecessary braces in type declaration
+
 namespace Domain.Abstract
 {
     /// <summary>
@@ -10,8 +12,8 @@ namespace Domain.Abstract
     /// <typeparam name="TEntity"> Конкретный тип именованной сущности. </typeparam>
     public interface INamedEntity<TEntity> : INamedEntity
         where TEntity : class, INamedEntity<TEntity>
-#pragma warning disable MA0206 // Remove unnecessary braces in type declaration
     {
-#pragma warning restore MA0206 // Remove unnecessary braces in type declaration
     }
 }
+
+#pragma warning restore MA0206 // Remove unnecessary braces in type declaration
