@@ -2,18 +2,24 @@
 // Copyright (c) Филипченко Марина Алексеевна 2026. Library.
 // </copyright>
 
+#pragma warning disable MA0206 // Remove unnecessary braces in type declaration
+
 namespace Domain.Abstract
 {
     /// <summary>
-    /// Curiously Recurring Template Pattern (CRTP).
+    /// <c>Curiously Recurring Template Pattern (CRTP)</c>
+    /// (<see href="https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern"/>).
+    /// <para>
     /// Интерфейс «знает», какой конкретный тип его реализует.
-    /// TEntity — это «я сам, но в будущем».
+    /// <typeparamref name="TEntity"/> — это конкретный тип-реализация,
+    /// который передаёт сам себя в качестве параметра типа.
+    /// </para>
     /// </summary>
-    /// <typeparam name="TEntity"> Конкретный тип сущности. </typeparam>
+    /// <typeparam name="TEntity">Конкретный тип, реализующий интерфейс.</typeparam>
     public interface IEntity<TEntity> : IEntity
         where TEntity : class, IEntity<TEntity>
-#pragma warning disable MA0206 // Remove unnecessary braces in type declaration
     {
-#pragma warning restore MA0206 // Remove unnecessary braces in type declaration
     }
 }
+
+#pragma warning restore MA0206 // Remove unnecessary braces in type declaration

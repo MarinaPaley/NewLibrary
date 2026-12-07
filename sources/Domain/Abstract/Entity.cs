@@ -61,7 +61,7 @@ namespace Domain.Abstract
         /// (в частности — для двух новых сущностей с Id == Guid.Empty).
         /// </summary>
         /// <param name="other"> Другой объект.</param>
-        /// <returns> <see langword="true">если остальные поля равны</see>, иначе - <see langword="false"/>.</returns>
+        /// <returns> <see langword="true"/>, если остальные поля равны, иначе - <see langword="false"/>.</returns>
         protected virtual bool EqualsFields(TEntity other) => ReferenceEquals(this, other);
 
         /// <summary> Хэш бизнес-полей. Согласован с <see cref="EqualsFields"/>.</summary>
