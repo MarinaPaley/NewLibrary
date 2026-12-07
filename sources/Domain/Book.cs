@@ -7,7 +7,7 @@ namespace Domain
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using Domain.Abstract;
+    using Domain.Abstractions;
     using Staff;
 
     /// <summary>
@@ -48,6 +48,16 @@ namespace Domain
                 author.AddBook(this);
             }
         }
+
+#pragma warning disable S1133  // Do not forget to remove this deprecated code someday.
+#pragma warning disable CS8618 // Non-nullable variable must contain a non-null value when exiting constructor.
+        [Obsolete("For ORM only")]
+        private Book()
+            : base("Не задано")
+        {
+        }
+#pragma warning restore CS8618 // Non-nullable variable must contain a non-null value when exiting constructor.
+#pragma warning restore S1133 // Do not forget to remove this deprecated code someday.
 
         /// <summary>
         /// Издательство.

@@ -6,7 +6,7 @@ namespace Domain
 {
     using System;
     using System.Collections.Generic;
-    using Domain.Abstract;
+    using Domain.Abstractions;
 
     /// <summary>
     /// Жанр.
@@ -22,6 +22,14 @@ namespace Domain
             : base(name)
         {
         }
+
+#pragma warning disable S1133 // Do not forget to remove this deprecated code someday.
+        [Obsolete("For ORM only")]
+        private Genre()
+            : base("Не задано")
+        {
+        }
+#pragma warning restore S1133 // Do not forget to remove this deprecated code someday.
 
         /// <summary>
         /// Книги.

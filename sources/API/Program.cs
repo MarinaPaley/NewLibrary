@@ -4,10 +4,14 @@
 
 namespace API
 {
+    using System;
     using API.Extensions;
     using Microsoft.AspNetCore.Builder;
+    using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Hosting;
+    using Microsoft.Extensions.Logging;
     using Scalar.AspNetCore;
 
     /// <summary>
@@ -23,7 +27,15 @@ namespace API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            //// Add services to the container.
+            // Add services to the container.
+            var connectionString = builder.Configuration.GetConnectionString("Default")
+                ?? throw new InvalidOperationException("Connection string 'Default' not found.");
+
+            _ = builder.Services.AddDbContext<DataAccessLayer.DataContext>(
+                opt => opt.UseNpgsql(connectionString)
+                    .EnableDetailedErrors()
+                    .EnableSensitiveDataLogging()
+                    .LogTo(Console.WriteLine, LogLevel.Error));
 
             _ = builder.Services.AddControllers();
 
