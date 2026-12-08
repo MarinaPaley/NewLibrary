@@ -1,20 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <ItemGroup>
-    <!-- Для документирования API -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" VersionOverride="[10.0.15]" />
-    <PackageReference Include="Scalar.AspNetCore" VersionOverride="3.4.3" />
+    <ItemGroup>
+        <!-- Для документирования API -->
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" VersionOverride="[11.0.0]" />
+        <PackageReference Include="Scalar.AspNetCore" VersionOverride="3.4.3" />
+    </ItemGroup>
 
-    <!-- Для выполнения миграций -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" VersionOverride="[10.0.15]">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+    <ItemGroup>
+        <!-- Для выполнения миграций -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" VersionOverride="[11.0.0]">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" VersionOverride="[11.0.0]">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
-    <ProjectReference Include="..\Domain\Domain.csproj" />
-  </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
+        <ProjectReference Include="..\Domain\Domain.csproj" />
+    </ItemGroup>
 
 </Project>
