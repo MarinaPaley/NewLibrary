@@ -29,8 +29,6 @@ namespace Domain
             : base(name)
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pages);
-            ArgumentOutOfRangeException.ThrowIfGreaterThan(year, DateTime.Now.Year);
-            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(year);
             ArgumentNullException.ThrowIfNull(authors);
             if (authors.Length == 0)
             {
@@ -82,17 +80,33 @@ namespace Domain
         /// <summary>
         /// Год издания.
         /// </summary>
-        public int Year { get; private init; }
+        /// <exception cref="ArgumentOutOfRangeException"> В случае года издания больше текущего.</exception>
+        public int Year
+        {
+            get;
+            private init
+            {
+                ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
+                if (value > DateTime.Now.Year)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value),
+                        "Год публикации не должен быть больше текущего.");
+                }
+
+                field = value;
+            }
+        }
 
         /// <summary>
         /// Жанр.
         /// </summary>
-        public Genre? Genre { get; set; }
+        public Genre? Genre { get; private set; }
 
         /// <summary>
         /// Полка.
         /// </summary>
-        public Shelf? Shelf { get; set; }
+        public Shelf? Shelf { get; private set; }
 
         /// <summary>
         /// Добавляет жанр.
@@ -133,6 +147,47 @@ namespace Domain
 
             this.Genre = null;
             return genre.Books.Remove(this);
+        }
+
+        /// <summary>
+        /// Добавляет полку.
+        /// </summary>
+        /// <param name="shelf"> Полка. </param>
+        /// <returns><see langword="true"/>, если добавили, иначе - <see langword="false"/>.</returns>
+        public bool AddShelf(Shelf shelf)
+        {
+            if (shelf is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this.Shelf, shelf))
+            {
+                return false;
+            }
+
+            this.Shelf?.Books.Remove(this);
+
+            this.Shelf = shelf;
+            shelf.Books.Add(this);
+
+            return true;
+        }
+
+        /// <summary>
+        /// Удаляет полку у книги.
+        /// </summary>
+        /// <param name="shelf"> Полка. </param>
+        /// <returns><see langword="true"/>, если удалили, иначе - <see langword="false"/>.</returns>
+        public bool RemoveShelf(Shelf shelf)
+        {
+            if (shelf is null || !ReferenceEquals(this.Shelf, shelf))
+            {
+                return false;
+            }
+
+            this.Shelf = null;
+            return shelf.Books.Remove(this);
         }
 
         /// <inheritdoc cref="object.ToString()"/>

@@ -78,9 +78,14 @@ namespace Domain.Tests
             var publisher = new Publisher("Publisher");
             var author = new Author("Фамилия", "Имя");
 
-            // act & assert
-            Assert.Throws<ArgumentOutOfRangeException>(
+            // act
+            var exception = Assert.Throws<ArgumentOutOfRangeException>(
                 () => new Book("Book", 100, isbn: null, DateTime.Now.Year + 1, publisher, author));
+
+            // assert
+            Assert.That(
+                exception!.Message,
+                Does.Contain("Год публикации не должен быть больше текущего."));
         }
 
         [Test]
@@ -257,6 +262,141 @@ namespace Domain.Tests
                 Assert.That(removed, Is.True);
                 Assert.That(book.Genre, Is.Null);
                 Assert.That(genre.Books, Does.Not.Contain(book));
+            }
+        }
+
+        [Test]
+        public void AddShelf_Null_ReturnsFalse()
+        {
+            // arrange
+            var book = CreateBook();
+
+            // act
+            var added = book.AddShelf(null!);
+
+            // assert
+            Assert.That(added, Is.False);
+        }
+
+        [Test]
+        public void AddShelf_SetsShelfAndBackReference()
+        {
+            // arrange
+            var book = CreateBook();
+            var shelf = new Shelf("Shelf");
+
+            // act
+            var added = book.AddShelf(shelf);
+
+            // assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(added, Is.True);
+                Assert.That(book.Shelf, Is.SameAs(shelf));
+                Assert.That(shelf.Books, Contains.Item(book));
+            }
+        }
+
+        [Test]
+        public void AddShelf_SameShelfAgain_ReturnsFalse()
+        {
+            // arrange
+            var book = CreateBook();
+            var shelf = new Shelf("Shelf");
+            book.AddShelf(shelf);
+
+            // act
+            var added = book.AddShelf(shelf);
+
+            // assert
+            Assert.That(added, Is.False);
+        }
+
+        [Test]
+        public void AddShelf_NewShelf_ReplacesOldOne()
+        {
+            // arrange
+            var book = CreateBook();
+            var oldShelf = new Shelf("Shelf1");
+            var newShelf = new Shelf("Shelf2");
+
+            // act
+            book.AddShelf(oldShelf);
+            book.AddShelf(newShelf);
+
+            // assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(book.Shelf, Is.SameAs(newShelf));
+                Assert.That(oldShelf.Books, Does.Not.Contain(book));
+                Assert.That(newShelf.Books, Contains.Item(book));
+            }
+        }
+
+        [Test]
+        public void RemoveShelf_BookOnNoShelf_ReturnsFalse()
+        {
+            // arrange
+            var book = CreateBook();
+            var shelf = new Shelf("Shelf");
+
+            // act
+            var removed = book.RemoveShelf(shelf);
+
+            // assert
+            Assert.That(removed, Is.False);
+        }
+
+        [Test]
+        public void RemoveShelf_Null_ReturnsFalse()
+        {
+            // arrange
+            var book = CreateBook();
+
+            // act
+            var removed = book.RemoveShelf(null!);
+
+            // assert
+            Assert.That(removed, Is.False);
+        }
+
+        [Test]
+        public void RemoveShelf_DifferentShelf_ReturnsFalse()
+        {
+            // arrange
+            var book = CreateBook();
+            var currentShelf = new Shelf("Shelf1");
+            var otherShelf = new Shelf("Shelf2");
+            book.AddShelf(currentShelf);
+
+            // act
+            var removed = book.RemoveShelf(otherShelf);
+
+            // assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(removed, Is.False);
+                Assert.That(book.Shelf, Is.SameAs(currentShelf));
+            }
+        }
+
+        [Test]
+        public void RemoveShelf_Correct_Removes()
+        {
+            // arrange
+            var book = CreateBook();
+            var shelf = new Shelf("Shelf");
+            book.AddShelf(shelf);
+
+            // act
+            var removed = book.RemoveShelf(shelf);
+
+            // assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(removed, Is.True);
+                Assert.That(book.Shelf, Is.Null);
+                Assert.That(shelf.Books, Does.Not.Contain(book));
             }
         }
 

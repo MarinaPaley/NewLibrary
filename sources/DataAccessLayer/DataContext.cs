@@ -42,12 +42,12 @@ namespace DataAccessLayer
         /// <summary>
         /// Издательства.
         /// </summary>
-        public DbSet<Publisher> Publishers { get; set; }
+        public DbSet<Publisher> Publishers { get; init; }
 
         /// <summary>
         /// Жанры.
         /// </summary>
-        public DbSet<Genre> Genres { get; set; }
+        public DbSet<Genre> Genres { get; init; }
 
         /// <inheritdoc/>
         protected override void OnModelCreating(ModelBuilder modelBuilder)

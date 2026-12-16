@@ -8,7 +8,7 @@ namespace DataAccessLayer.Configurations
     using Domain;
 
     /// <summary>
-    /// Конфигурация правил отображения сущности <see cref="Shelf"/>) в таблицу БД.
+    /// Конфигурация правил отображения сущности <see cref="Shelf"/> в таблицу БД.
     /// </summary>
     internal sealed class ShelfConfiguration : BaseNamedEntityConfiguration<Shelf>
     {

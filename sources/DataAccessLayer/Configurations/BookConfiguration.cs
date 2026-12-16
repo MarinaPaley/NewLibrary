@@ -57,6 +57,10 @@ namespace DataAccessLayer.Configurations
                 .WithMany(shelf => shelf.Books)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            _ = builder.HasIndex(book => book.ISBN)
+                .IsUnique()
+                .HasDatabaseName("IX_Books_ISBN");
         }
     }
 }

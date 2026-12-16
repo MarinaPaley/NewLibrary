@@ -13,7 +13,7 @@ namespace DataAccessLayer.Configurations
     internal sealed class PublisherConfiguration : BaseNamedEntityConfiguration<Publisher>
     {
         /// <summary>
-        /// Инициализирует новый экземпляр класса <see cref="PublisherConfiguration "/>.
+        /// Инициализирует новый экземпляр класса <see cref="PublisherConfiguration"/>.
         /// </summary>
         public PublisherConfiguration()
             : base(

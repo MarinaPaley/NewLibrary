@@ -73,23 +73,45 @@ namespace Domain.Tests
         }
 
         [TestCaseSource(nameof(InvalidDateBirthCases))]
-        public void DateBirth_GreaterOrEqualDateDeath_Throws(DateOnly death, DateOnly birth)
+        public void DateBirth_Invalid_Throws(
+            DateOnly? death,
+            DateOnly birth,
+            string expectedMessage)
         {
             // arrange
-            var author = new Author("Фамилия", "Имя") { DateDeath = death };
+            var author = new Author("Фамилия", "Имя");
+            if (death.HasValue)
+            {
+                author.DateDeath = death.Value;
+            }
 
-            // act & assert
-            Assert.Throws<ArgumentOutOfRangeException>(() => author.DateBirth = birth);
+            // act
+            var exception =
+                Assert.Throws<ArgumentOutOfRangeException>(() => author.DateBirth = birth);
+
+            // assert
+            Assert.That(exception!.Message, Does.Contain(expectedMessage));
         }
 
         [TestCaseSource(nameof(InvalidDateDeathCases))]
-        public void DateDeath_LessOrEqualDateBirth_Throws(DateOnly birth, DateOnly death)
+        public void DateDeath_Invalid_Throws(
+            DateOnly? birth,
+            DateOnly death,
+            string expectedMessage)
         {
             // arrange
-            var author = new Author("Фамилия", "Имя") { DateBirth = birth };
+            var author = new Author("Фамилия", "Имя");
+            if (birth.HasValue)
+            {
+                author.DateBirth = birth.Value;
+            }
 
-            // act & assert
-            Assert.Throws<ArgumentOutOfRangeException>(() => author.DateDeath = death);
+            // act
+            var exception =
+                Assert.Throws<ArgumentOutOfRangeException>(() => author.DateDeath = death);
+
+            // assert
+            Assert.That(exception!.Message, Does.Contain(expectedMessage));
         }
 
         [Test]
@@ -345,24 +367,54 @@ namespace Domain.Tests
         {
             yield return new TestCaseData(
                 new DateOnly(2000, 1, 1),
-                new DateOnly(2000, 1, 1))
-                .SetArgDisplayNames("Death: 01.01.2000", "Birth: 01.01.2000");
+                new DateOnly(2000, 1, 1),
+                "раньше даты смерти")
+                .SetArgDisplayNames("Death: 01.01.2000", "Birth: 01.01.2000", "Death msg");
+
             yield return new TestCaseData(
                 new DateOnly(2000, 1, 1),
-                new DateOnly(2001, 1, 1))
-                .SetArgDisplayNames("Death: 01.01.2000", "Birth: 01.01.2001");
+                new DateOnly(2001, 1, 1),
+                "раньше даты смерти")
+                .SetArgDisplayNames("Death: 01.01.2000", "Birth: 01.01.2001", "Death msg");
+
+            yield return new TestCaseData(
+                new DateOnly(2000, 1, 1),
+                new DateOnly(2999, 1, 1),
+                "не может быть в будущем")
+                .SetArgDisplayNames("Death: 01.01.2000", "Birth: 01.01.2999", "Future msg");
+
+            yield return new TestCaseData(
+                (DateOnly?)null,
+                new DateOnly(2999, 1, 1),
+                "не может быть в будущем")
+                .SetArgDisplayNames("Death: null", "Birth: 01.01.2999", "Future msg");
         }
 
         private static IEnumerable<TestCaseData> InvalidDateDeathCases()
         {
             yield return new TestCaseData(
                 new DateOnly(2000, 1, 1),
-                new DateOnly(2000, 1, 1))
-                .SetArgDisplayNames("Birth: 01.01.2000", "Death: 01.01.2000");
+                new DateOnly(2000, 1, 1),
+                "позже даты рождения")
+                .SetArgDisplayNames("Birth: 01.01.2000", "Death: 01.01.2000", "Birth msg");
+
             yield return new TestCaseData(
                 new DateOnly(2000, 1, 1),
-                new DateOnly(1999, 1, 1))
-                .SetArgDisplayNames("Birth: 01.01.2000", "Death: 01.01.1999");
+                new DateOnly(1999, 1, 1),
+                "позже даты рождения")
+                .SetArgDisplayNames("Birth: 01.01.2000", "Death: 01.01.1999", "Birth msg");
+
+            yield return new TestCaseData(
+                new DateOnly(1900, 1, 1),
+                new DateOnly(2999, 1, 1),
+                "не может быть в будущем")
+                .SetArgDisplayNames("Birth: 01.01.1900", "Death: 01.01.2999", "Future msg");
+
+            yield return new TestCaseData(
+                (DateOnly?)null,
+                new DateOnly(2999, 1, 1),
+                "не может быть в будущем")
+                .SetArgDisplayNames("Birth: null", "Death: 01.01.2999", "Future msg");
         }
     }
 }
