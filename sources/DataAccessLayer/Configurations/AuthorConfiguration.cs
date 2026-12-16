@@ -51,7 +51,10 @@ namespace DataAccessLayer.Configurations
                 .HasColumnType("date");
 
             _ = builder.HasMany(author => author.Books)
-                .WithMany(book => book.Authors);
+                .WithMany(book => book.Authors)
+                .UsingEntity(j => j.ToTable(
+                    "AuthorBook",
+                    t => t.HasComment("Связь авторов и книг")));
         }
     }
 }

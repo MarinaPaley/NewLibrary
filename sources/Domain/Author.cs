@@ -60,16 +60,30 @@ namespace Domain
         /// <summary>
         /// Дата рождения.
         /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException"> если дата рождения не меньше даты смерти
+        /// или дата рождения больше текущей.</exception>
         public DateOnly? DateBirth
         {
             get;
             set
             {
-                if (value.HasValue && this.DateDeath.HasValue && value.Value >= this.DateDeath.Value)
+                if (value.HasValue)
                 {
-                    throw new ArgumentOutOfRangeException(
-                        nameof(value),
-                        "Дата рождения должна быть раньше даты смерти.");
+                    var today = DateOnly.FromDateTime(DateTime.Now);
+
+                    if (value.Value > today)
+                    {
+                        throw new ArgumentOutOfRangeException(
+                            nameof(value),
+                            "Дата рождения не может быть в будущем.");
+                    }
+
+                    if (this.DateDeath.HasValue && value.Value >= this.DateDeath.Value)
+                    {
+                        throw new ArgumentOutOfRangeException(
+                            nameof(value),
+                            "Дата рождения должна быть раньше даты смерти.");
+                    }
                 }
 
                 field = value;
@@ -79,16 +93,30 @@ namespace Domain
         /// <summary>
         /// Дата смерти.
         /// </summary>
+        /// <exception cref="ArgumentOutOfRangeException"> если дата рождения не меньше даты смерти
+        /// или дата смерти больше текущей.</exception>
         public DateOnly? DateDeath
         {
             get;
             set
             {
-                if (value.HasValue && this.DateBirth.HasValue && value.Value <= this.DateBirth.Value)
+                if (value.HasValue)
                 {
-                    throw new ArgumentOutOfRangeException(
-                        nameof(value),
-                        "Дата смерти должна быть позже даты рождения.");
+                    var today = DateOnly.FromDateTime(DateTime.Now);
+
+                    if (value.Value > today)
+                    {
+                        throw new ArgumentOutOfRangeException(
+                            nameof(value),
+                            "Дата смерти не может быть в будущем.");
+                    }
+
+                    if (this.DateBirth.HasValue && value.Value <= this.DateBirth.Value)
+                    {
+                        throw new ArgumentOutOfRangeException(
+                            nameof(value),
+                            "Дата смерти должна быть позже даты рождения.");
+                    }
                 }
 
                 field = value;
