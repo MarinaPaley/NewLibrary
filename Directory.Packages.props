@@ -5,6 +5,7 @@
   <ItemGroup>
     <!-- Анализаторы -->
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.344" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <!-- Тестовые пакеты (версии актуальны для .NET 10) -->
