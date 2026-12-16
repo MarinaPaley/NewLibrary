@@ -1,0 +1,16 @@
+﻿# .editorconfig в папке Migrations
+root = true
+
+# IDE0290: Use primary constructor
+dotnet_diagnostic.IDE0290.severity = none
+
+[Migrations/*.cs]
+# Предупреждаем, что в папке Migrations лежат только сгенерированные файлы
+generated_code = true
+
+# Не применять правила стиля к сгенерированным миграциям
+# dotnet_diagnostic.SA*.severity = none
+# dotnet_diagnostic.CA*.severity = none
+dotnet_diagnostic.IDE*.severity = none
+# dotnet_diagnostic.MA*.severity = none
+dotnet_diagnostic.S*.severity = none

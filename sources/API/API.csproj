@@ -1,11 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" VersionOverride="10.0.14" />
-    <PackageReference Include="Scalar.AspNetCore" VersionOverride="2.18.3" />
+    <!-- Для документирования API -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" VersionOverride="[10.0.15]" />
+    <PackageReference Include="Scalar.AspNetCore" VersionOverride="3.4.3" />
+
+    <!-- Для выполнения миграций -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" VersionOverride="[10.0.15]">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 

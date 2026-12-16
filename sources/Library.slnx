@@ -4,6 +4,7 @@
     <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
   </Folder>
   <Project Path="API/API.csproj" />
+  <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="40740e0b-8aeb-472b-9943-f2378401af3a" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Staff/Staff.csproj" Id="8a696aa3-7010-459a-98da-077fc85525c1" />
 </Solution>

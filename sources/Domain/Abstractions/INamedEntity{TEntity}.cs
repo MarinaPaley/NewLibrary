@@ -4,7 +4,7 @@
 
 #pragma warning disable MA0206 // Remove unnecessary braces in type declaration
 
-namespace Domain.Abstract
+namespace Domain.Abstractions
 {
     /// <summary>
     /// Шаблонизированный интерфейс именованной сущности.

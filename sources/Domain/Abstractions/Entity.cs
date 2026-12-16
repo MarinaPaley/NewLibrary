@@ -2,13 +2,13 @@
 // Copyright (c) Филипченко Марина Алексеевна 2026. Library.
 // </copyright>
 
-namespace Domain.Abstract
+namespace Domain.Abstractions
 {
     using System;
     using System.Runtime.CompilerServices;
 
     /// <summary>
-    /// Базовый  класс Сущность.
+    /// Базовый класс Сущность.
     /// </summary>
     /// <typeparam name="TEntity"> Тип конкретной сущности. </typeparam>
     public abstract class Entity<TEntity> : IEntity<TEntity>, IEquatable<TEntity>
@@ -52,19 +52,23 @@ namespace Domain.Abstract
         public override int GetHashCode()
         {
             return this.Id == Guid.Empty
-                    ? this.GetHashCodeFields()
-                    : this.Id.GetHashCode();
+                ? this.GetHashCodeFields()
+                : this.Id.GetHashCode();
         }
 
         /// <summary>
-        /// Сравнение по бизнес-полям. Вызывается, только если Id совпадают
-        /// (в частности — для двух новых сущностей с Id == Guid.Empty).
+        /// Сравнение по бизнес-полям. Вызывается, только если <see cref="Id"/> совпадают
+        /// (в частности — для двух новых сущностей с <see cref="Id"/> <c>==</c> <see cref="Guid.Empty"/>).
         /// </summary>
         /// <param name="other"> Другой объект.</param>
-        /// <returns> <see langword="true"/>, если остальные поля равны, иначе - <see langword="false"/>.</returns>
+        /// <returns>
+        /// <see langword="true"/>, если остальные поля равны, иначе - <see langword="false"/>.
+        /// </returns>
         protected virtual bool EqualsFields(TEntity other) => ReferenceEquals(this, other);
 
-        /// <summary> Хэш бизнес-полей. Согласован с <see cref="EqualsFields"/>.</summary>
+        /// <summary>
+        /// Хэш бизнес-полей. Согласован с <see cref="EqualsFields"/>.
+        /// </summary>
         /// <returns> Хэш бизнес-полей.</returns>
         protected virtual int GetHashCodeFields() => RuntimeHelpers.GetHashCode(this);
     }

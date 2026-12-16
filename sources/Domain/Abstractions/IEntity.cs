@@ -2,7 +2,7 @@
 // Copyright (c) Филипченко Марина Алексеевна 2026. Library.
 // </copyright>
 
-namespace Domain.Abstract
+namespace Domain.Abstractions
 {
     using System;
 

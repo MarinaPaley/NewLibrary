@@ -8,7 +8,7 @@ namespace Domain
     using System.Collections.Generic;
     using System.Globalization;
     using System.Text;
-    using Domain.Abstract;
+    using Domain.Abstractions;
     using Staff;
 
     /// <summary>
@@ -30,6 +30,14 @@ namespace Domain
             this.FamilyName = familyName;
             this.Patronymic = patronymic;
         }
+
+#pragma warning disable S1133 // Do not forget to remove this deprecated code someday.
+        [Obsolete("For ORM only", true)]
+        private Author()
+            : base("Не задано")
+        {
+        }
+#pragma warning restore S1133 // Do not forget to remove this deprecated code someday.
 
         /// <summary>
         /// Фамилия.
