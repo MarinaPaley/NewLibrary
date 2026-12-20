@@ -9,14 +9,15 @@ namespace DataAccessLayer.Tests.Abstraction
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Logging;
-    using NUnit.Framework;
 
+#pragma warning disable S3881 // IDisposable should be implemented correctly
     /// <summary>
     /// Базовый тип для реализации модульных тестов конфигураций (<see cref="IEntityTypeConfiguration{TEntity}"/>).
     /// </summary>
     internal abstract class BaseConfigurationTests : IDisposable
     {
-        private bool disposed; // 1. Добавляем флаг, чтобы избежать двойного вызова Dispose
+        private readonly ServiceProvider serviceProvider;
+        private bool disposed;
 
         /// <summary>
         /// Инициализирует новый экземпляр класса <see cref="BaseConfigurationTests"/>.
@@ -24,17 +25,16 @@ namespace DataAccessLayer.Tests.Abstraction
         /// <param name="minimumLogLevel"> Минимальный уровень логируемых сообщений. </param>
         protected BaseConfigurationTests(LogLevel minimumLogLevel = LogLevel.Debug)
         {
-            this.DataContext = new ServiceCollection()
+            this.serviceProvider = new ServiceCollection()
                 .AddDbContext<DataContext>(
                     options => options
                         .UseInMemoryDatabase($"InMemoryDB_{Guid.NewGuid()}")
                         .EnableDetailedErrors()
                         .EnableSensitiveDataLogging()
                         .LogTo(Console.WriteLine, minimumLogLevel))
-                .BuildServiceProvider()
-                .GetService<DataContext>()
-                ?? throw new InvalidOperationException(
-                    $"Cannot get {typeof(DataContext).FullName} from DI");
+                .BuildServiceProvider();
+
+            this.DataContext = this.serviceProvider.GetRequiredService<DataContext>();
         }
 
         /// <summary>
@@ -42,40 +42,18 @@ namespace DataAccessLayer.Tests.Abstraction
         /// </summary>
         protected DataContext DataContext { get; }
 
-        /// <summary>
-        /// Очищает трекер изменений после каждого теста.
-        /// </summary>
-        [TearDown]
-        public void TearDown()
-        {
-            this.DataContext.ChangeTracker.Clear();
-        }
-
         /// <inheritdoc/>
         public void Dispose()
-        {
-            this.Dispose(disposing: true);
-            GC.SuppressFinalize(this); // 2. Стандартная практика, даже если финализатора нет
-        }
-
-        /// <summary>
-        /// Освобождает управляемые ресурсы. Может быть переопределен в классах-наследниках.
-        /// </summary>
-        /// <param name="disposing"> Если <see langword="true"/>, освобождаются управляемые ресурсы. </param>
-        protected virtual void Dispose(bool disposing)
         {
             if (this.disposed)
             {
                 return;
             }
 
-            if (disposing)
-            {
-                // 3. Освобождаем только управляемые ресурсы
-                this.DataContext?.Dispose();
-            }
-
+            this.DataContext.Dispose();
+            this.serviceProvider.Dispose();
             this.disposed = true;
         }
     }
+#pragma warning restore S3881
 }
