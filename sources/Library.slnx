@@ -1,6 +1,7 @@
 <Solution>
 
   <Folder Name="/Tests/">
+    <Project Path="tests/DataAccessLayer.Tests/DataAccessLayer.Tests.csproj" Id="8e9042d9-8274-4a73-9106-affaa1b30237" />
     <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
   </Folder>
   <Project Path="API/API.csproj" />

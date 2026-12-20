@@ -33,3 +33,6 @@ dotnet_diagnostic.MA0194.severity = none;
 
 # IDE0046 - 'if' statement can be simplified
 dotnet_diagnostic.IDE0046.severity = none
+
+# IDE0290: Use primary constructor
+dotnet_diagnostic.IDE0290.severity = none
