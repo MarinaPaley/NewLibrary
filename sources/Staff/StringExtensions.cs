@@ -72,6 +72,7 @@ namespace Staff
         private static bool IsAllowedLetter(char character) =>
                char.IsAsciiLetter(character)
             || character is >= 'А' and <= 'я'
-            || character is 'Ё' or 'ё';
+            || character is 'Ё' or 'ё'
+            || character is '-';
     }
 }

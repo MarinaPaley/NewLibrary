@@ -14,3 +14,11 @@ generated_code = true
 dotnet_diagnostic.IDE*.severity = none
 # dotnet_diagnostic.MA*.severity = none
 dotnet_diagnostic.S*.severity = none
+
+[Migrations/*.cs]
+# Roslyn IDE1006 — «Naming rule violation» (классы миграций EF Core с timestamp-префиксом)
+dotnet_diagnostic.IDE1006.severity = none
+
+[Migrations/*.cs]
+# Для Sonar
+dotnet_diagnostic.S101.severity = none

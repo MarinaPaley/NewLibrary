@@ -87,3 +87,6 @@ dotnet_diagnostic.IDE0007.severity = suggestion
 
 # IDE0290: Use primary constructor
 dotnet_diagnostic.IDE0290.severity = none
+
+# Sonar S3267 — «Loops should be simplified using the Where LINQ method»
+dotnet_diagnostic.S3267.severity = none
