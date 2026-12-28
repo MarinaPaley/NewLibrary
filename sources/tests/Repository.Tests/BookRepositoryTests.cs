@@ -39,6 +39,7 @@ namespace Repository.Tests
         [SetUp]
         public async Task SetUp()
         {
+            // Arrange
             this.repository = new BookRepository(this.DataContext, NullLogger<BookRepository>.Instance);
 
             this.author1 = new Author("Толстой", "Лев");
@@ -64,8 +65,10 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_OnlyTitle_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(title: "Война");
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -76,16 +79,20 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_OnlyAuthor_ByFamilyName_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(author: "Достоевский");
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(2));
         }
 
         [Test]
         public async Task SearchAsync_OnlyAuthor_ByName_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(author: "лев");
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -96,16 +103,20 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_OnlyPublisher_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(publisher: "Эксмо");
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(2));
         }
 
         [Test]
         public async Task SearchAsync_OnlyGenre_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(genre: "Фантастика");
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -116,8 +127,10 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_OnlyIsbn_ExactMatch()
         {
+            // Act
             var result = await this.repository.SearchAsync(isbn: "978-5-17-090212-4");
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -128,10 +141,12 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_Combined_ReturnsMatches()
         {
+            // Act
             var result = await this.repository.SearchAsync(
                 author: "Достоевский",
                 publisher: "АСТ");
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -142,33 +157,41 @@ namespace Repository.Tests
         [Test]
         public async Task SearchAsync_NoFilters_ReturnsAll()
         {
+            // Act
             var result = await this.repository.SearchAsync();
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(3));
         }
 
         [Test]
         public async Task SearchAsync_NoMatches_ReturnsEmpty()
         {
+            // Act
             var result = await this.repository.SearchAsync(title: "Несуществующая");
 
+            // Assert
             Assert.That(result, Is.Empty);
         }
 
         [Test]
         public async Task SearchAsync_CaseInsensitive()
         {
+            // Act
             var result = await this.repository.SearchAsync(title: "ВОЙНА");
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(1));
         }
 
         [Test]
         public async Task SearchAsync_CancelledToken_Throws()
         {
+            // Arrange
             using var cts = new CancellationTokenSource();
             await cts.CancelAsync();
 
+            // Act & Assert
             await Assert.ThrowsAsync<OperationCanceledException>(
                 async () => await this.repository.SearchAsync(title: "Война", ct: cts.Token).ConfigureAwait(false));
         }
@@ -176,8 +199,10 @@ namespace Repository.Tests
         [Test]
         public async Task GetByShelfAsync_ReturnsOnlyBooksOnShelf()
         {
+            // Act
             var result = await this.repository.GetByShelfAsync(this.shelf.Id);
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(1));
@@ -188,36 +213,45 @@ namespace Repository.Tests
         [Test]
         public async Task GetByShelfAsync_EmptyShelf_ReturnsEmpty()
         {
+            // Arrange
             var emptyShelf = new Shelf("Пустая");
             _ = await this.DataContext.AddAsync(emptyShelf);
             _ = await this.DataContext.SaveChangesAsync();
 
+            // Act
             var result = await this.repository.GetByShelfAsync(emptyShelf.Id);
 
+            // Assert
             Assert.That(result, Is.Empty);
         }
 
         [Test]
         public async Task GetByShelfNameAsync_ReturnsBooksOnShelf()
         {
+            // Act
             var result = await this.repository.GetByShelfNameAsync("Полка А");
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(1));
         }
 
         [Test]
         public async Task GetByShelfNameAsync_CaseInsensitive()
         {
+            // Act
             var result = await this.repository.GetByShelfNameAsync("полка а");
 
+            // Assert
             Assert.That(result, Has.Count.EqualTo(1));
         }
 
         [Test]
         public async Task GetWithoutShelfAsync_ReturnsOnlyBooksWithoutShelf()
         {
+            // Act
             var result = await this.repository.GetWithoutShelfAsync();
 
+            // Assert
             using (Assert.EnterMultipleScope())
             {
                 Assert.That(result, Has.Count.EqualTo(2));
@@ -229,6 +263,7 @@ namespace Repository.Tests
         [Test]
         public async Task GetWithoutShelfAsync_AllOnShelves_ReturnsEmpty()
         {
+            // Arrange
             var shelf2 = new Shelf("Полка Б");
             this.DataContext.Shelves.Add(shelf2);
             _ = await this.DataContext.SaveChangesAsync();
@@ -245,9 +280,279 @@ namespace Repository.Tests
             _ = await this.DataContext.SaveChangesAsync();
             this.ClearTracker();
 
+            // Act
             var result = await this.repository.GetWithoutShelfAsync();
 
+            // Assert
             Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task SearchByTitleAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAsync("Война");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByTitleAsync_CaseInsensitive()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAsync("ВОЙНА");
+
+            // Assert
+            Assert.That(result, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public async Task SearchByTitleAsync_NoMatches_ReturnsEmpty()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAsync("Несуществующая");
+
+            // Assert
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task SearchByAuthorAsync_ByFamilyName_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByAuthorAsync("Достоевский");
+
+            // Assert
+            Assert.That(result, Has.Count.EqualTo(2));
+        }
+
+        [Test]
+        public async Task SearchByAuthorAsync_ByName_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByAuthorAsync("лев");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByAuthorAsync_ByPatronymic_ReturnsMatches()
+        {
+            // Arrange
+            var author = new Author("Пушкин", "Александр", "Сергеевич");
+            var publisher = new Publisher("Пушкин-Пресс");
+            var genre = new Genre("Поэма");
+            var book = CreateBook(
+                publisher,
+                author,
+                "Евгений Онегин",
+                isbn: "978-5-17-000000-1",
+                genre: genre);
+            this.DataContext.Books.Add(book);
+            _ = await this.DataContext.SaveChangesAsync();
+            this.ClearTracker();
+
+            // Act
+            var result = await this.repository.SearchByAuthorAsync("Сергеевич");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Евгений Онегин"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByPublisherAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByPublisherAsync("Эксмо");
+
+            // Assert
+            Assert.That(result, Has.Count.EqualTo(2));
+        }
+
+        [Test]
+        public async Task SearchByPublisherAsync_CaseInsensitive()
+        {
+            // Act
+            var result = await this.repository.SearchByPublisherAsync("эксмо");
+
+            // Assert
+            Assert.That(result, Has.Count.EqualTo(2));
+        }
+
+        [Test]
+        public async Task SearchByGenreAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByGenreAsync("Фантастика");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Идиот"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByGenreAsync_NoMatches_ReturnsEmpty()
+        {
+            // Act
+            var result = await this.repository.SearchByGenreAsync("НесуществующийЖанр");
+
+            // Assert
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task GetByIsbnAsync_ExactMatch()
+        {
+            // Act
+            var result = await this.repository.GetByIsbnAsync("978-5-17-090212-4");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task GetByIsbnAsync_NoMatch_ReturnsEmpty()
+        {
+            // Act
+            var result = await this.repository.GetByIsbnAsync("978-0-00-000000-0");
+
+            // Assert
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task GetByIsbnAsync_WithSurroundingSpaces_Trimmed()
+        {
+            // Act
+            var result = await this.repository.GetByIsbnAsync("  978-5-17-090212-4  ");
+
+            // Assert
+            Assert.That(result, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public async Task SearchByTitleAndGenreAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndGenreAsync("Война", "Классика");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByTitleAndGenreAsync_ConflictingFilters_ReturnsEmpty()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndGenreAsync("Война", "Фантастика");
+
+            // Assert
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task SearchByTitleAndPublisherAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndPublisherAsync("Война", "Эксмо");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByTitleAndShelfAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndShelfAsync("Война", "Полка А");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByTitleAndShelfAsync_BookWithoutShelf_Excluded()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndShelfAsync("Идиот", "Полка А");
+
+            // Assert
+            Assert.That(result, Is.Empty);
+        }
+
+        [Test]
+        public async Task SearchByTitleAndAuthorAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByTitleAndAuthorAsync("Война", "Толстой");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Война и мир"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByAuthorAndGenreAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByAuthorAndGenreAsync("Достоевский", "Фантастика");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Идиот"));
+            }
+        }
+
+        [Test]
+        public async Task SearchByAuthorAndPublisherAsync_ReturnsMatches()
+        {
+            // Act
+            var result = await this.repository.SearchByAuthorAndPublisherAsync("Достоевский", "АСТ");
+
+            // Assert
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(result, Has.Count.EqualTo(1));
+                Assert.That(result.First().Name, Is.EqualTo("Преступление и наказание"));
+            }
         }
     }
 }

@@ -49,7 +49,7 @@ namespace Domain
 
 #pragma warning disable S1133  // Do not forget to remove this deprecated code someday.
 #pragma warning disable CS8618 // Non-nullable variable must contain a non-null value when exiting constructor.
-        [Obsolete("For ORM only")]
+        [Obsolete("For ORM only", true)]
         private Book()
             : base("Не задано")
         {
@@ -87,7 +87,7 @@ namespace Domain
             private init
             {
                 ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
-                if (value > DateTime.Now.Year)
+                if (value > DateTime.UtcNow.Year)
                 {
                     throw new ArgumentOutOfRangeException(
                         nameof(value),

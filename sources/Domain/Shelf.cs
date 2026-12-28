@@ -24,7 +24,7 @@ namespace Domain
         }
 
 #pragma warning disable S1133 // Do not forget to remove this deprecated code someday.
-        [Obsolete("For ORM only")]
+        [Obsolete("For ORM only", true)]
         private Shelf()
             : base("Не задано")
         {

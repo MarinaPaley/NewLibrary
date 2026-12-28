@@ -18,7 +18,7 @@ namespace Repository
     /// <summary>
     /// Репозиторий авторов.
     /// </summary>
-    public sealed class AuthorRepository : BaseRepository<Author>, IAuthorRepository
+    public sealed class AuthorRepository : BaseNamedRepository<Author>, IAuthorRepository
     {
         /// <summary>
         /// Инициализирует новый экземпляр класса <see cref="AuthorRepository"/>.
@@ -33,24 +33,14 @@ namespace Repository
         /// <inheritdoc/>
         public async Task<ISet<Author>> SearchAsync(string? term = null, CancellationToken ct = default)
         {
-            var query = this.GetAll();
-
-            if (!string.IsNullOrWhiteSpace(term))
-            {
-                var pattern = term.Trim();
-                query = query.Where(author =>
-                    author.Name.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
-                    || (author.FamilyName != null && author.FamilyName.Contains(pattern, StringComparison.CurrentCultureIgnoreCase))
-                    || (author.Patronymic != null && author.Patronymic.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)));
-            }
-
-            return (await query.ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
+            return await this.SearchByNameAsync(term, ct).ConfigureAwait(false);
         }
 
         /// <inheritdoc/>
         public async Task<ISet<Author>> GetByBookAsync(Guid bookId, CancellationToken ct = default)
         {
             return (await this.GetAll()
+                .Include(author => author.Books)
                 .Where(author => author.Books.Any(book => book.Id == bookId))
                 .ToListAsync(ct)
                 .ConfigureAwait(false))
@@ -58,10 +48,18 @@ namespace Repository
         }
 
         /// <inheritdoc/>
+        protected override IQueryable<Author> ApplyNameFilter(IQueryable<Author> query, string pattern)
+        {
+            return query.Where(author =>
+                author.Name.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)
+                || (author.FamilyName != null && author.FamilyName.Contains(pattern, StringComparison.CurrentCultureIgnoreCase))
+                || (author.Patronymic != null && author.Patronymic.Contains(pattern, StringComparison.CurrentCultureIgnoreCase)));
+        }
+
+        /// <inheritdoc/>
         protected override IQueryable<Author> GetAll(bool track = false)
         {
-            var query = this.DataContext.Authors
-                .Include(author => author.Books);
+            var query = this.DataContext.Authors;
 
             return track ? query : query.AsNoTracking();
         }
