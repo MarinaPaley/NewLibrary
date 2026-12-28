@@ -3,9 +3,11 @@
   <Folder Name="/Tests/">
     <Project Path="tests/DataAccessLayer.Tests/DataAccessLayer.Tests.csproj" Id="8e9042d9-8274-4a73-9106-affaa1b30237" />
     <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
+    <Project Path="tests/Repository.Tests/Repository.Tests.csproj" Id="5085c329-0e12-42fe-8932-a3eb2731e02c" />
   </Folder>
   <Project Path="API/API.csproj" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="40740e0b-8aeb-472b-9943-f2378401af3a" />
   <Project Path="Domain/Domain.csproj" />
+  <Project Path="Repository/Repository.csproj" Id="5428e5c5-92ac-4b01-83fd-96714397a1b9" />
   <Project Path="Staff/Staff.csproj" Id="8a696aa3-7010-459a-98da-077fc85525c1" />
 </Solution>

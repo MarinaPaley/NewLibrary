@@ -33,7 +33,7 @@ namespace Domain.Abstractions
         public string Name
         {
             get;
-            set => field = value.TrimOrNull() ?? throw new ArgumentException("Неправильное имя", paramName: value);
+            set => field = value.TrimOrNull() ?? throw new ArgumentException("Неправильное имя", paramName: nameof(value));
         }
 
         /// <inheritdoc cref="object.ToString"/>

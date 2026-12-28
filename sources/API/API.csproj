@@ -2,8 +2,8 @@
 
     <ItemGroup>
         <!-- Для документирования API -->
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" VersionOverride="[11.0.0]" />
-        <PackageReference Include="Scalar.AspNetCore" VersionOverride="3.4.3" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
+        <PackageReference Include="Scalar.AspNetCore"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -12,7 +12,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" VersionOverride="[11.0.0]">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -21,6 +21,7 @@
     <ItemGroup>
         <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
         <ProjectReference Include="..\Domain\Domain.csproj" />
+        <ProjectReference Include="..\Repository\Repository.csproj" />
     </ItemGroup>
 
 </Project>

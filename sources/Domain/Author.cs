@@ -16,7 +16,7 @@ namespace Domain
     /// </summary>
     public sealed class Author : NamedEntity<Author>
     {
-        private readonly CultureInfo culture = new("ru-RU");
+        private static readonly CultureInfo Culture = new("ru-RU");
 
         /// <summary>
         /// Инициализирует новый экземпляр класса <see cref="Author"/>.
@@ -69,7 +69,7 @@ namespace Domain
             {
                 if (value.HasValue)
                 {
-                    var today = DateOnly.FromDateTime(DateTime.Now);
+                    var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
                     if (value.Value > today)
                     {
@@ -102,7 +102,7 @@ namespace Domain
             {
                 if (value.HasValue)
                 {
-                    var today = DateOnly.FromDateTime(DateTime.Now);
+                    var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
                     if (value.Value > today)
                     {
@@ -168,11 +168,11 @@ namespace Domain
         public override string ToString()
         {
             var dateBirth = this.DateBirth.HasValue
-                ? $" Дата рождения: {this.DateBirth.Value.ToString("dd.MM.yyyy", this.culture)}"
+                ? $" Дата рождения: {this.DateBirth.Value.ToString("dd.MM.yyyy", Culture)}"
                 : string.Empty;
 
             var dateDeath = this.DateDeath.HasValue
-                ? $" Дата смерти: {this.DateDeath.Value.ToString("dd.MM.yyyy", this.culture)}"
+                ? $" Дата смерти: {this.DateDeath.Value.ToString("dd.MM.yyyy", Culture)}"
                 : string.Empty;
 
             return new StringBuilder()
